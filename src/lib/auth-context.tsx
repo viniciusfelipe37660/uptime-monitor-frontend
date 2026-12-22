@@ -7,7 +7,7 @@ import {
   useEffect,
   useState,
 } from 'react';
-import { apiFetch, ApiError } from './api';
+import { apiFetch, ApiError, UNAUTHORIZED_EVENT } from './api';
 import type { User } from './types';
 
 interface AuthContextValue {
@@ -23,6 +23,12 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const clearUser = () => setUser(null);
+    window.addEventListener(UNAUTHORIZED_EVENT, clearUser);
+    return () => window.removeEventListener(UNAUTHORIZED_EVENT, clearUser);
+  }, []);
 
   useEffect(() => {
     apiFetch<User>('/auth/me')

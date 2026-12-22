@@ -6,13 +6,27 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth-context';
 import { apiFetch, ApiError } from '@/lib/api';
+import { getMonitorState, MONITOR_STATE } from '@/lib/monitor-status';
 import type { Monitor, Project } from '@/lib/types';
+
+const REFRESH_MS = 30_000;
 
 const INTERVAL_OPTIONS = [
   { label: '1 minuto', value: 60 },
   { label: '5 minutos', value: 300 },
   { label: '15 minutos', value: 900 },
 ];
+
+function MonitorBadge({ monitor }: { monitor: Monitor }) {
+  const state =
+    MONITOR_STATE[getMonitorState(monitor.lastCheck, monitor.intervalSeconds)];
+  return (
+    <span className="flex shrink-0 items-center gap-2 text-xs text-zinc-600">
+      {state.label}
+      <span className={`h-2.5 w-2.5 rounded-full ${state.dot}`} />
+    </span>
+  );
+}
 
 export default function ProjectPage({
   params,
@@ -37,9 +51,15 @@ export default function ProjectPage({
   useEffect(() => {
     if (!user) return;
     apiFetch<Project>(`/projects/${id}`).then(setProject).catch(() => {});
-    apiFetch<Monitor[]>(`/projects/${id}/monitors`)
-      .then(setMonitors)
-      .catch(() => {});
+    const loadMonitors = () =>
+      apiFetch<Monitor[]>(`/projects/${id}/monitors`)
+        .then(setMonitors)
+        .catch(() => {});
+    loadMonitors();
+    const timer = setInterval(() => {
+      if (!document.hidden) loadMonitors();
+    }, REFRESH_MS);
+    return () => clearInterval(timer);
   }, [user, id]);
 
   async function handleCreate(e: React.FormEvent) {
@@ -91,11 +111,7 @@ export default function ProjectPage({
                 <span className="font-medium text-zinc-900">{m.name}</span>
                 <span className="ml-2 text-sm text-zinc-500">{m.url}</span>
               </div>
-              <span
-                className={`h-2.5 w-2.5 rounded-full ${
-                  m.isActive ? 'bg-emerald-500' : 'bg-zinc-300'
-                }`}
-              />
+              <MonitorBadge monitor={m} />
             </Link>
           </li>
         ))}

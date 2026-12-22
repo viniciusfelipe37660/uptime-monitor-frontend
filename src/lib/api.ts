@@ -2,6 +2,8 @@
 // rewrites), which proxies to the backend. Keeps auth/CSRF cookies first-party.
 const API_URL = '/api';
 
+export const UNAUTHORIZED_EVENT = 'app:unauthorized';
+
 export class ApiError extends Error {
   constructor(
     public status: number,
@@ -45,6 +47,11 @@ export async function apiFetch<T>(
     headers,
     credentials: 'include',
   });
+
+  // Session expired: let AuthProvider send the user back to the login page
+  if (response.status === 401 && typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
+  }
 
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
