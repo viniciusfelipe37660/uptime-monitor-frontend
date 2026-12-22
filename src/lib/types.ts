@@ -18,6 +18,8 @@ export interface Monitor {
   intervalSeconds: number;
   isActive: boolean;
   lastCheckedAt: string | null;
+  // Absent right after creating a monitor
+  lastCheck?: { isUp: boolean; checkedAt: string } | null;
 }
 
 export interface Check {
@@ -42,6 +44,7 @@ export interface PublicStatus {
   monitors: Array<{
     id: string;
     name: string;
+    intervalSeconds: number;
     checks: Array<{
       isUp: boolean;
       checkedAt: string;

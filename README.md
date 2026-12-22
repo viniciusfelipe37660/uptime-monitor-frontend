@@ -1,6 +1,8 @@
 # Uptime Monitor — Frontend
 
-Dashboard em Next.js para o [backend](https://github.com/SEU_USUARIO/uptime-monitor-backend): cadastro de projetos/monitores, histórico de checagens com gráfico de latência, incidentes e página pública de status.
+Dashboard em Next.js para o [backend](https://github.com/viniciusfelipe37660/uptime-monitor-backend): cadastro de projetos/monitores, histórico de checagens com gráfico de latência, incidentes e página pública de status.
+
+**Site:** https://uptime-monitor-frontend-two.vercel.app
 
 ## Stack
 
@@ -32,4 +34,4 @@ npm run dev
 - **CSRF**: todo request de mutação (POST/PUT/PATCH/DELETE) envia o header `X-CSRF-Token` lido do cookie não-httpOnly `csrf_token`, exigido pelo backend (ver `src/lib/api.ts`)
 - **Headers de segurança** (`next.config.ts`): `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`
 - **Validação client-side espelha as regras do backend** (ex: senha mínima de 12 caracteres, slug restrito a `[a-z0-9-]`), mas a validação real acontece no servidor — o frontend nunca é a única linha de defesa
-- **CI**: lint + type-check + build + `npm audit --audit-level=high` em todo PR; Dependabot semanal
+- **CI**: lint + type-check + testes + build + `npm audit --audit-level=high` em todo PR; Dependabot semanal
