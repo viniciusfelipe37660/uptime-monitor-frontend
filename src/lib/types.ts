@@ -8,6 +8,7 @@ export interface Project {
   name: string;
   slug: string;
   userId: string;
+  discordAlerts: boolean;
   createdAt: string;
 }
 

@@ -23,7 +23,7 @@ npm run dev
 - `/` — landing
 - `/login`, `/register` — autenticação
 - `/dashboard` — projetos do usuário
-- `/dashboard/projects/[id]` — monitores do projeto
+- `/dashboard/projects/[id]` — monitores do projeto e alertas no Discord
 - `/dashboard/monitors/[id]` — gráfico de latência + incidentes
 - `/status/[slug]` — página pública de status (sem autenticação)
 
