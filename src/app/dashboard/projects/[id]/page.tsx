@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth-context';
 import { apiFetch, ApiError } from '@/lib/api';
+import { AlertSettings } from '@/components/alert-settings';
 import { getMonitorState, MONITOR_STATE } from '@/lib/monitor-status';
 import type { Monitor, Project } from '@/lib/types';
 
@@ -160,6 +161,8 @@ export default function ProjectPage({
           Criar
         </button>
       </form>
+
+      {project && <AlertSettings project={project} onChange={setProject} />}
     </div>
   );
 }
