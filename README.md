@@ -4,6 +4,24 @@ Dashboard em Next.js para o [backend](https://github.com/viniciusfelipe37660/upt
 
 **Site:** https://uptime-monitor-frontend-two.vercel.app
 
+## Telas
+
+**Projeto:** monitores com status atual e alertas no Discord
+
+![Página do projeto, com o monitor QR Check-in operacional e os alertas do Discord ativados](docs/projeto.png)
+
+**Alerta no Discord** quando um site cai, com o motivo
+
+![Mensagens no Discord: alertas ativados e monitor Teste fora do ar, motivo HTTP 404](docs/alerta-discord.png)
+
+**Monitor:** latência e incidentes
+
+![Página do monitor, com gráfico de latência e lista de incidentes](docs/monitor.png)
+
+**Página pública de status**, sem login
+
+![Página pública de status, com 100% de uptime nas últimas 17 checagens](docs/status-publico.png)
+
 ## Stack
 
 - Next.js 16 (App Router) + React 19 + TypeScript
