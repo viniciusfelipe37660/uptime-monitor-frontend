@@ -14,6 +14,7 @@ export interface Project {
 
 export interface Monitor {
   id: string;
+  projectId: string;
   name: string;
   url: string;
   intervalSeconds: number;
