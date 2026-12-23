@@ -2,6 +2,7 @@
 
 import { useEffect, useState, use } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import {
   LineChart,
   Line,
@@ -12,7 +13,8 @@ import {
 } from 'recharts';
 import { useAuth } from '@/lib/auth-context';
 import { apiFetch } from '@/lib/api';
-import type { Check, Incident } from '@/lib/types';
+import { DeleteMonitor } from '@/components/delete-monitor';
+import type { Check, Incident, Monitor } from '@/lib/types';
 
 export default function MonitorPage({
   params,
@@ -22,6 +24,7 @@ export default function MonitorPage({
   const { id } = use(params);
   const { user, loading } = useAuth();
   const router = useRouter();
+  const [monitor, setMonitor] = useState<Monitor | null>(null);
   const [checks, setChecks] = useState<Check[]>([]);
   const [incidents, setIncidents] = useState<Incident[]>([]);
 
@@ -31,6 +34,7 @@ export default function MonitorPage({
 
   useEffect(() => {
     if (!user) return;
+    apiFetch<Monitor>(`/monitors/${id}`).then(setMonitor).catch(() => {});
     apiFetch<Check[]>(`/monitors/${id}/checks`).then(setChecks).catch(() => {});
     apiFetch<Incident[]>(`/monitors/${id}/incidents`)
       .then(setIncidents)
@@ -53,7 +57,20 @@ export default function MonitorPage({
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-12">
-      <h1 className="text-2xl font-semibold text-zinc-900">Histórico do monitor</h1>
+      {monitor && (
+        <Link
+          href={`/dashboard/projects/${monitor.projectId}`}
+          className="text-sm text-zinc-500 hover:text-zinc-700"
+        >
+          ← Monitores
+        </Link>
+      )}
+      <h1 className="mt-2 text-2xl font-semibold text-zinc-900">
+        {monitor?.name ?? 'Histórico do monitor'}
+      </h1>
+      {monitor && (
+        <p className="mt-1 break-all text-sm text-zinc-500">{monitor.url}</p>
+      )}
       {uptimePercent && (
         <p className="mt-1 text-sm text-zinc-500">
           Uptime (últimas {checks.length} checagens): {uptimePercent}%
@@ -94,6 +111,8 @@ export default function MonitorPage({
           <p className="text-sm text-zinc-500">Nenhum incidente registrado.</p>
         )}
       </ul>
+
+      {monitor && <DeleteMonitor monitor={monitor} />}
     </div>
   );
 }
